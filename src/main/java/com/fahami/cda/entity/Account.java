@@ -39,7 +39,7 @@ public class Account implements iAccount {
     }
 
     public void setHolders(Holder holder) {
-        if(holders.isEmpty()){
+        if(!holders.isEmpty()){
             this.holders.clear(); // supprimer tous les détenteurs d'un compte s'
         }
 
@@ -55,14 +55,15 @@ public class Account implements iAccount {
     }
 
 
-    @Override
+   @Override
     public String toString() {
-        return "{" +
-            " number='" + getNumber() + "'" +
-            ", holders='" + getHolders() + "'" +
-            ", balance='" + getBalance() + "'" +
-            "}";
-    }
+    return "Account{" +
+        "number='" + number + '\'' +
+        ", holdersCount=" + holders.size() +
+        ", balance=" + balance +
+        '}';
+}
+
 
     // Surcharge des méthodes de l'interface iAccount
     @Override
@@ -76,5 +77,22 @@ public class Account implements iAccount {
 
         Account account = (Account) o;
         return Objects.equals(number, account.number);
+    }
+
+    public void depositMoney(double amount){
+        this.balance += amount;
+    }
+
+    public void withdrawMoney(double amount){
+        this.balance -= amount;
+    }
+
+    public void addHolder(Holder holder){
+       if (!holders.contains(holder)) {
+        holders.add(holder);
+        if (!holder.getAccounts().contains(this)) {
+            holder.getAccounts().add(this);
+        }
+    }
     }
 }

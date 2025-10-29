@@ -1,11 +1,14 @@
 package com.fahami.cda.entity;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class Holder {
+import com.fahami.cda.entity.interfaces.iHolder;
+
+public class Holder implements iHolder {
     private String firstname;
     private String lastname;
-    private List<Account> accounts;
+    private List<Account> accounts = new ArrayList<>();
     
     // Les constructeurs
     public Holder(String firstname, String lastname){
@@ -36,7 +39,21 @@ public class Holder {
         return this.accounts;
     }
 
-    public void setAccounts(List<Account> accounts) {
-        this.accounts = accounts;
+    public void setAccounts(Account account) {
+         if(!accounts.isEmpty()){
+            this.accounts.clear(); // supprimer tous les comptes du détenteur
+        }
+
+        this.accounts.add(account);// ajouter un nouveau détenteur
+    }
+
+
+    @Override
+    public String toString() {
+        return "{" +
+            " firstname='" + getFirstname() + "'" +
+            ", lastname='" + getLastname() + "'" +
+            ", accounts='" + getAccounts() + "'" +
+            "}";
     }
 }
